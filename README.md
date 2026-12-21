@@ -11,7 +11,8 @@
 | `v1-warm-editorial` | 暖白编辑风 + 深森林绿，最初的个人顾问名片与 2×2 轻交付卡片 | 纯 CSS 轻量版 |
 | `v2-yingjie-bento` | 升级品牌为「盈界 AI研习社」，12 列非对称 Bento 网格 + 交互工作台 + 岗位提示词试看 | 纯 CSS + 定制 SVG |
 | `v3-dark-studio` | 参考 Clay / Anthropic / Every，全屏深黑墨绿香槟金工作室风 + 30 秒诊断器 + 可筛选画册 | `assets/`（4 张定制雕塑与画册图） |
-| `v4-proseeds-flow`（当前最新） | 融合 `pro-seeds.com` 深藏青 `#152754` / 活力暖黄 `#FAD134` 色彩与交互（收缩导航、Mega-Menu、六节点轨道图、45° 菱形画廊） | `flow_assets/`（Google Flow MCP 定制 5 张静图 + 1 段 Veo 3.1 动态视频） |
+| `v4-proseeds-flow` | 融合 `pro-seeds.com` 深藏青 `#152754` / 活力暖黄 `#FAD134` 色彩与交互（收缩导航、Mega-Menu、六节点轨道图、45° 菱形画廊） | `flow_assets/`（Google Flow 5 张静图 + 1 段 Veo 3.1 视频） |
+| `v5-flow-unique-media`（当前最新） | 全面替换重复公共素材：首屏升级为 **3 段 Veo 3.1 动态视频 + 1 张独立主图**，服务 / 痛点 / 案例三大板块各自拥有 100% 独立定制图（全站共 12 张静图 + 3 段动态视频） | `flow_assets/`（全部由 Google Flow MCP 定制生成，零重复） |
 
 ## 常用版本切换 / 回退说明
 
