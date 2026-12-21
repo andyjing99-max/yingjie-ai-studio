@@ -3,32 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>盈界 AI研习社 — 企业 AI 落地与轻交付</title>
+  <title>盈界 AI研习社 — 企业 AI 落地与轻交付工作室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f2ec;
-      --bg-warm: #eae6dc;
+      --obsidian: #0c0f0e;
+      --obsidian-elevated: #141918;
+      --obsidian-card: #171d1b;
+      --paper: #f5f3ee;
+      --paper-warm: #ebe7de;
       --surface: #ffffff;
-      --obsidian: #111413;
-      --obsidian-2: #191f1d;
       --ink: #141716;
-      --ink-secondary: #4c5350;
-      --ink-muted: #747c78;
-      --border: rgba(20, 23, 22, 0.1);
-      --border-strong: rgba(20, 23, 22, 0.18);
+      --ink-secondary: #4e5552;
+      --ink-muted: #78807c;
+      --ink-light: #f4f2ec;
+      --ink-light-muted: rgba(244, 242, 236, 0.64);
+      --border-light: rgba(20, 23, 22, 0.1);
+      --border-light-strong: rgba(20, 23, 22, 0.18);
       --border-dark: rgba(255, 255, 255, 0.11);
-      --accent: #0d4a38;
-      --accent-mid: #14664e;
-      --accent-hover: #093528;
-      --accent-soft: rgba(13, 74, 56, 0.08);
-      --gold: #c69f61;
-      --gold-soft: rgba(198, 159, 97, 0.16);
-      --max-w: 1180px;
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-      --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --border-dark-strong: rgba(255, 255, 255, 0.22);
+      --emerald: #0e4f3c;
+      --emerald-bright: #19755a;
+      --emerald-soft: rgba(14, 79, 60, 0.08);
+      --gold: #d2ae72;
+      --gold-soft: rgba(210, 174, 114, 0.14);
+      --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: "Instrument Serif", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -39,43 +44,34 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--obsidian);
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-      background-color: var(--bg);
+      font-family: var(--sans);
+      background-color: var(--paper);
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Architectural subtle grid backdrop */
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(20, 23, 22, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 23, 22, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-
-    .grid-bg-dark {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     .wrap {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 32px;
     }
 
     /* Reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
     }
 
     .reveal.visible {
@@ -83,220 +79,216 @@
       transform: translateY(0);
     }
 
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(244, 242, 236, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+    /* Floating Glass Header (Clay / Linear style) */
+    .nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0 24px;
+      pointer-events: none;
     }
 
-    .nav-inner {
-      max-width: var(--max-w);
+    .nav-bar {
+      pointer-events: auto;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 28px;
+      padding: 10px 14px 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 19, 18, 0.76);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav-bar.scrolled {
+      background: rgba(15, 19, 18, 0.9);
+      border-color: rgba(210, 174, 114, 0.22);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      color: var(--ink);
+      gap: 11px;
+      color: #ffffff;
       text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
     .brand-name {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
     }
 
     .brand-sub {
       font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: rgba(244, 242, 236, 0.52);
       margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 14px;
+      gap: 26px;
+      font-size: 13.5px;
     }
 
     .nav-links a {
-      color: var(--ink-secondary);
+      color: rgba(244, 242, 236, 0.74);
       text-decoration: none;
       font-weight: 500;
       transition: color 0.18s ease;
     }
 
     .nav-links a:hover {
-      color: var(--ink);
+      color: #ffffff;
     }
 
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
+      gap: 7px;
+      padding: 8px 18px;
       border-radius: 999px;
-      background: var(--obsidian);
-      color: #ffffff !important;
+      background: #f5f3ee;
+      color: var(--obsidian) !important;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       transition: background 0.2s ease, transform 0.18s ease;
     }
 
     .nav-cta:hover {
-      background: var(--accent);
+      background: var(--gold);
       transform: translateY(-1px);
     }
 
-    /* Hero Section */
-    .hero-shell {
+    /* =========================================
+       1. CINEMATIC FULL-BLEED DARK HERO
+       ========================================= */
+    .hero-stage {
       position: relative;
+      background: var(--obsidian);
+      color: var(--ink-light);
+      min-height: 100vh;
+      min-height: max(760px, 100svh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow: hidden;
-      border-bottom: 1px solid var(--border);
+      padding-top: 104px;
     }
 
-    .hero-shell::before {
+    /* Subtle hairline architectural grid */
+    .hero-stage::before {
       content: "";
       position: absolute;
-      top: -140px;
-      right: -100px;
-      width: 560px;
-      height: 560px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(13, 74, 56, 0.13) 0%, rgba(198, 159, 97, 0.08) 45%, transparent 72%);
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
       pointer-events: none;
+      z-index: 1;
     }
 
-    .hero-shell::after {
-      content: "";
+    /* Ambient emerald + gold glow */
+    .hero-glow {
       position: absolute;
-      bottom: -180px;
-      left: -120px;
-      width: 480px;
-      height: 480px;
+      top: -120px;
+      right: 6%;
+      width: 680px;
+      height: 680px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(198, 159, 97, 0.11) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(25, 117, 90, 0.24) 0%, rgba(210, 174, 114, 0.08) 42%, transparent 72%);
+      filter: blur(20px);
       pointer-events: none;
+      z-index: 1;
     }
 
-    .hero {
+    .hero-inner {
       position: relative;
-      z-index: 2;
-      padding: clamp(56px, 8vw, 96px) 0 clamp(56px, 7vw, 88px);
+      z-index: 3;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: auto;
+      padding: 40px 32px 48px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 48px;
       align-items: center;
     }
 
-    .status-pill {
+    .signal-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 24px;
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: rgba(244, 242, 236, 0.86);
+      margin-bottom: 28px;
     }
 
-    .status-dot {
+    .signal-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #16a34a;
-      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
-      animation: pulseDot 2.2s ease-in-out infinite;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+      animation: pulse 2.2s infinite;
     }
 
-    @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
-      50% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0.05); }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24); }
+      50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.03); }
     }
 
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 4.9vw, 58px);
-      line-height: 1.12;
+    .hero-title {
+      font-size: clamp(42px, 5.4vw, 72px);
+      line-height: 1.08;
       font-weight: 700;
       letter-spacing: -0.035em;
-      margin-bottom: 22px;
-      color: var(--ink);
+      color: #ffffff;
+      margin-bottom: 26px;
     }
 
-    .hero h1 .serif-accent {
+    .hero-title .serif-word {
       font-family: var(--serif);
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-    }
-
-    .hero h1 .underline-gold {
-      position: relative;
-      display: inline-block;
-    }
-
-    .hero h1 .underline-gold::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 4px;
-      height: 8px;
-      background: var(--gold-soft);
-      z-index: -1;
-      border-radius: 3px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.01em;
     }
 
     .hero-lead {
       font-size: 16.5px;
-      color: var(--ink-secondary);
-      max-width: 50ch;
-      margin-bottom: 34px;
-      line-height: 1.78;
+      line-height: 1.8;
+      color: var(--ink-light-muted);
+      max-width: 48ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-lead strong {
+      color: #ffffff;
+      font-weight: 600;
     }
 
     .hero-actions {
@@ -306,964 +298,1023 @@
       flex-wrap: wrap;
     }
 
-    .btn-primary {
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: #f5f3ee;
+      color: var(--obsidian);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--ease), box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(210, 174, 114, 0.26);
+    }
+
+    .btn-ghost-dark {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 14px 26px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 10px 24px rgba(13, 74, 56, 0.2);
-      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(13, 74, 56, 0.26);
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--ink);
-      font-size: 14.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .btn-outline:hover {
-      background: #ffffff;
-      border-color: var(--ink);
-      transform: translateY(-2px);
-    }
-
-    .hero-trust {
-      margin-top: 28px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    .hero-trust span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .hero-trust svg {
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    /* Interactive Hero Workbench Card */
-    .workbench {
-      background: var(--obsidian);
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
       color: #f4f2ec;
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 28px 64px rgba(17, 20, 19, 0.22);
-      position: relative;
-      overflow: hidden;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
     }
 
-    .workbench::before {
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-2px);
+    }
+
+    /* Bespoke Hero Artwork Frame */
+    .hero-visual {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #101312;
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.9s var(--ease);
+    }
+
+    .hero-visual:hover img {
+      transform: scale(1.07);
+    }
+
+    .hero-visual::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 85% 0%, rgba(198, 159, 97, 0.18), transparent 48%),
-                  radial-gradient(circle at 0% 100%, rgba(20, 102, 78, 0.28), transparent 50%);
+      background: linear-gradient(180deg, rgba(12, 15, 14, 0.04) 40%, rgba(12, 15, 14, 0.84) 100%);
       pointer-events: none;
     }
 
-    .wb-inner {
-      position: relative;
-      z-index: 2;
-    }
-
-    .wb-top {
+    .hero-caption {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      z-index: 3;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-dark);
-      margin-bottom: 16px;
+      gap: 16px;
     }
 
-    .wb-founder {
-      display: flex;
+    .founder-chip {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      background: rgba(15, 19, 18, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .wb-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent-mid), #0a3629);
-      border: 1px solid rgba(198, 159, 97, 0.45);
+    .founder-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+      border: 1px solid rgba(210, 174, 114, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 15px;
       font-weight: 700;
       color: #f7e6c4;
     }
 
-    .wb-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .wb-role {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.62);
-    }
-
-    .wb-badge {
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(198, 159, 97, 0.16);
-      color: #e9cfa0;
-      border: 1px solid rgba(198, 159, 97, 0.3);
-    }
-
-    .wb-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px;
-      border-radius: 11px;
-      margin-bottom: 16px;
-    }
-
-    .wb-tab {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.62);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 6px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-      font-family: inherit;
-    }
-
-    .wb-tab.active {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
-
-    .wb-panel {
-      display: none;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 16px;
-      min-height: 176px;
-      animation: fadeSlide 0.28s ease;
-    }
-
-    .wb-panel.active {
+    .founder-info strong {
       display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .wb-panel-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #e9cfa0;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .wb-step-list {
-      display: grid;
-      gap: 9px;
       font-size: 13px;
+      color: #ffffff;
+      line-height: 1.2;
     }
 
-    .wb-step {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .founder-info span {
+      display: block;
+      font-size: 11px;
+      color: rgba(244, 242, 236, 0.65);
     }
 
-    .wb-step-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: #f4f2ec;
-    }
-
-    .wb-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-    }
-
-    .wb-tag {
+    .hero-coord {
       font-family: var(--mono);
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.56);
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-align: right;
     }
 
-    .wb-foot {
-      margin-top: 16px;
-      padding-top: 14px;
+    /* Bottom Hero Index Strip */
+    .hero-index {
+      position: relative;
+      z-index: 3;
       border-top: 1px solid var(--border-dark);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-index-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      text-align: center;
+      grid-template-columns: repeat(4, 1fr);
     }
 
-    .wb-metric strong {
-      display: block;
-      font-size: 17px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: -0.02em;
+    .hi-item {
+      padding: 20px 18px 22px 0;
+      border-right: 1px solid var(--border-dark);
+      padding-left: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s ease;
     }
 
-    .wb-metric span {
+    .hi-item:first-child {
+      padding-left: 0;
+    }
+
+    .hi-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .hi-item:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hi-num {
+      font-family: var(--mono);
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.58);
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
     }
 
-    /* Kinetic Marquee Ribbon */
-    .marquee-bar {
-      background: var(--obsidian);
-      color: #e8e5dc;
-      padding: 15px 0;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      user-select: none;
+    .hi-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
     }
 
-    .marquee-track {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      gap: 36px;
-      animation: marquee 28s linear infinite;
+    .hi-meta {
+      font-size: 12px;
+      color: rgba(244, 242, 236, 0.52);
     }
 
-    .marquee-bar:hover .marquee-track {
-      animation-play-state: paused;
+    /* =========================================
+       2. EDITORIAL MANIFESTO (Anthropic / Every)
+       ========================================= */
+    .manifesto {
+      padding: clamp(76px, 9vw, 124px) 0 clamp(68px, 8vw, 104px);
+      border-bottom: 1px solid var(--border-light);
     }
 
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px;
+      align-items: start;
     }
 
-    .marquee-item {
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 16px;
       display: inline-flex;
       align-items: center;
-      gap: 36px;
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
+      gap: 10px;
     }
 
-    .marquee-star {
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .eyebrow-dark {
       color: var(--gold);
-      font-size: 11px;
     }
 
-    /* Editorial Metrics Band */
-    .stats-band {
-      padding: 52px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-    }
-
-    .stat-cell {
-      padding: 8px 28px;
-      border-left: 1px solid var(--border-strong);
-    }
-
-    .stat-cell:first-child {
-      padding-left: 0;
-      border-left: none;
-    }
-
-    .stat-num {
+    .manifesto-quote {
       font-family: var(--serif);
-      font-size: clamp(34px, 4vw, 48px);
-      font-weight: 700;
-      line-height: 1.05;
-      color: var(--accent);
-      margin-bottom: 8px;
+      font-size: clamp(28px, 3.3vw, 44px);
+      line-height: 1.32;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
-    .stat-label {
+    .manifesto-quote em {
+      font-style: normal;
+      color: var(--emerald);
+    }
+
+    .manifesto-stats {
+      display: grid;
+      gap: 24px;
+      padding-top: 8px;
+    }
+
+    .m-stat {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light-strong);
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 18px;
+      align-items: baseline;
+    }
+
+    .m-stat:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .m-stat-val {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1;
+    }
+
+    .m-stat-text strong {
+      display: block;
       font-size: 15px;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .stat-desc {
+    .m-stat-text p {
       font-size: 13.5px;
       color: var(--ink-secondary);
+      line-height: 1.65;
     }
 
-    /* Section Headers */
-    section.block {
-      padding: clamp(64px, 7vw, 96px) 0;
+    /* =========================================
+       3. VISUAL CASE GALLERY (Clay / Bakken & Bæck)
+       ========================================= */
+    .section-pad {
+      padding: clamp(72px, 8vw, 116px) 0;
     }
 
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 24px;
-      margin-bottom: 42px;
+      gap: 28px;
+      margin-bottom: 44px;
       flex-wrap: wrap;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 18px;
-      height: 1.5px;
-      background: var(--gold);
-      display: inline-block;
-    }
-
-    .eyebrow-light {
-      color: #e9cfa0;
     }
 
     .section-head h2 {
-      font-size: clamp(28px, 3.6vw, 40px);
+      font-size: clamp(30px, 3.8vw, 46px);
       font-weight: 700;
-      letter-spacing: -0.028em;
-      line-height: 1.18;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
     }
 
-    .section-note {
-      font-size: 14.5px;
+    .filter-pills {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--paper-warm);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
       color: var(--ink-secondary);
-      max-width: 40ch;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
     }
 
-    /* Asymmetric 12-col Bento Grid */
-    .bento-grid {
+    .filter-btn.active {
+      background: var(--obsidian);
+      color: #ffffff;
+    }
+
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-light-strong);
+      box-shadow: 0 28px 60px rgba(20, 23, 22, 0.08);
+    }
+
+    /* Featured full-width editorial split card */
+    .case-card.featured,
+    .case-card.filtered-solo {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+
+    .case-card.half {
+      grid-column: span 6;
+    }
+
+    .case-card.half.filtered-solo {
+      grid-column: span 12;
+    }
+
+    .case-card.hidden,
+    .case-card.featured.hidden {
+      display: none !important;
+    }
+
+    .case-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--obsidian);
+      aspect-ratio: 16 / 10;
+    }
+
+    .case-card.featured .case-media,
+    .case-card.filtered-solo .case-media {
+      aspect-ratio: auto;
+      min-height: 390px;
+    }
+
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s var(--ease);
+    }
+
+    .case-card:hover .case-media img {
+      transform: scale(1.05);
+    }
+
+    .case-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(12, 15, 14, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f2ec;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+
+    .case-outcome-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      color: var(--obsidian);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .case-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 20px;
     }
 
-    .bento-card {
-      position: relative;
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .case-meta-row {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
-    }
-
-    /* Cursor spotlight effect */
-    .bento-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(13, 74, 56, 0.08), transparent 45%);
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      pointer-events: none;
-    }
-
-    .bento-card:hover::before {
-      opacity: 1;
-    }
-
-    .bento-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-      box-shadow: 0 22px 46px rgba(20, 23, 22, 0.07);
-    }
-
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-
-    /* Featured Dark Emerald Card */
-    .bento-featured {
-      background: linear-gradient(155deg, #0f4c3a 0%, #0a2f24 100%);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .bento-featured::before {
-      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 159, 97, 0.18), transparent 48%);
-    }
-
-    .bento-featured .service-desc {
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .bento-featured .service-cycle {
-      color: #e9cfa0;
-    }
-
-    .bento-featured .service-num {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f7e6c4;
-      border: 1px solid rgba(198, 159, 97, 0.35);
-    }
-
-    .bento-featured .service-foot {
-      border-top-color: rgba(255, 255, 255, 0.14);
-    }
-
-    .bento-featured .service-foot span {
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .bento-featured .service-foot a {
-      color: #f7e6c4;
-    }
-
-    .bento-warm {
-      background: var(--bg-warm);
-      border-color: rgba(20, 23, 22, 0.09);
-    }
-
-    .service-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .service-num {
+      justify-content: space-between;
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 7px;
-      letter-spacing: 0.04em;
-    }
-
-    .service-cycle {
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 11.5px;
       color: var(--ink-muted);
+      margin-bottom: 12px;
     }
 
-    .bento-card h3 {
-      font-size: 22px;
+    .case-body h3 {
+      font-size: clamp(20px, 2vw, 25px);
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 2;
+      line-height: 1.28;
+      margin-bottom: 12px;
     }
 
-    .service-desc {
+    .case-body p {
       font-size: 14.5px;
       color: var(--ink-secondary);
-      margin-bottom: 22px;
-      position: relative;
-      z-index: 2;
+      line-height: 1.72;
     }
 
-    /* Workshop visual timeline */
-    .timeline-strip {
+    .case-breakdown {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 22px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .tl-node {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 12px 13px;
-    }
-
-    .tl-node span {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: #e9cfa0;
-      margin-bottom: 4px;
-    }
-
-    .tl-node strong {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
       font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
     }
 
-    .pill-group {
+    .cb-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-      position: relative;
-      z-index: 2;
+      gap: 10px;
+      align-items: baseline;
     }
 
-    .chip {
-      font-size: 12.5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .chip-light {
-      font-size: 12.5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    /* Mini wireframe illustration for Landing Page tile */
-    .mini-browser {
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 10px 12px 14px;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .mb-dots {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .mb-dots i {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(20, 23, 22, 0.18);
-      display: block;
-    }
-
-    .mb-layout {
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 8px;
-    }
-
-    .mb-hero {
-      height: 54px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, var(--accent), #1b6d54);
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 4px;
-    }
-
-    .mb-line {
-      height: 5px;
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.8);
-    }
-
-    .mb-line.short { width: 55%; background: rgba(233, 207, 160, 0.85); }
-
-    .mb-side {
-      height: 54px;
-      border-radius: 7px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 8px;
-      display: grid;
-      gap: 5px;
-      align-content: center;
-    }
-
-    .mb-side div {
-      height: 5px;
-      border-radius: 3px;
-      background: rgba(20, 23, 22, 0.12);
-    }
-
-    /* Node workflow diagram */
-    .flow-diagram {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .flow-node {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 11px 8px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(20, 23, 22, 0.04);
-    }
-
-    .flow-node small {
-      display: block;
+    .cb-tag {
       font-family: var(--mono);
-      font-size: 10px;
-      color: var(--ink-muted);
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    .flow-node.active {
-      background: var(--obsidian);
-      color: #ffffff;
-      border-color: var(--obsidian);
-    }
-
-    .flow-node.active small {
-      color: #e9cfa0;
-    }
-
-    .flow-arrow {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 2px 8px;
+      border-radius: 5px;
       flex-shrink: 0;
     }
 
-    /* Interactive Prompt Switcher in Tile 04 */
-    .prompt-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 20px;
-      position: relative;
-      z-index: 2;
+    /* =========================================
+       4. STICKY SPLIT-SCREEN SERVICES (Every / HANK)
+       ========================================= */
+    .services-section {
+      background: var(--paper-warm);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
     }
 
-    .prompt-head {
+    .sticky-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .sticky-col {
+      position: sticky;
+      top: 108px;
+    }
+
+    .sticky-col h2 {
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .sticky-col .lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin-bottom: 28px;
+      max-width: 38ch;
+    }
+
+    /* Embedded Prompt Sandbox in Sticky Sidebar */
+    .prompt-sandbox {
+      background: var(--surface);
+      border: 1px solid var(--border-light-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(20, 23, 22, 0.05);
+    }
+
+    .ps-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--emerald);
+      text-transform: uppercase;
+      margin-bottom: 12px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
     .role-tabs {
       display: inline-flex;
       gap: 6px;
+      margin-bottom: 12px;
     }
 
     .role-tab {
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border: 1px solid var(--border-light-strong);
+      background: var(--paper);
       color: var(--ink-secondary);
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.16s ease;
       font-family: inherit;
+      transition: all 0.18s ease;
     }
 
     .role-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--emerald);
+      border-color: var(--emerald);
       color: #ffffff;
     }
 
-    .copy-mini {
-      border: none;
-      background: transparent;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: var(--mono);
-    }
-
-    .prompt-code {
+    .ps-code {
       font-family: var(--mono);
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .ps-copy-btn {
+      width: 100%;
+      border: 1px solid var(--border-light-strong);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .service-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13.5px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .service-foot span {
-      color: var(--ink-muted);
-    }
-
-    .service-foot a {
-      color: var(--accent);
+      color: var(--ink);
+      font-size: 12.5px;
       font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: gap 0.18s ease;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
-    .service-foot a:hover {
-      gap: 8px;
-    }
-
-    /* Dark Process Band */
-    .process-band {
+    .ps-copy-btn:hover {
       background: var(--obsidian);
-      color: #f4f2ec;
-      padding: clamp(64px, 7vw, 96px) 0;
+      border-color: var(--obsidian);
+      color: #ffffff;
+    }
+
+    .service-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 34px;
+      transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s ease;
       position: relative;
       overflow: hidden;
     }
 
-    .process-band::before {
+    .svc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald);
+      box-shadow: 0 22px 48px rgba(14, 79, 60, 0.08);
+    }
+
+    .svc-card.svc-emerald {
+      background: linear-gradient(150deg, #0e4f3c 0%, #092c22 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .svc-card.svc-emerald .svc-desc {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .svc-card.svc-emerald .svc-num {
+      color: var(--gold);
+      border-color: rgba(210, 174, 114, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .svc-card.svc-emerald .svc-cycle {
+      color: #f3dfb8;
+    }
+
+    .svc-card.svc-emerald .deliv-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .svc-card.svc-emerald .svc-foot {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .svc-card.svc-emerald .svc-link {
+      color: var(--gold);
+    }
+
+    .svc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .svc-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(14, 79, 60, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .svc-cycle {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .svc-card h3 {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .svc-desc {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.72;
+      margin-bottom: 22px;
+    }
+
+    .deliv-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .deliv-pill {
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--border-light);
+      color: var(--ink);
+    }
+
+    .svc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .svc-link {
+      color: var(--emerald);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.18s ease;
+    }
+
+    .svc-link:hover {
+      gap: 9px;
+    }
+
+    /* =========================================
+       5. INTERACTIVE DIAGNOSTIC LAB (Section / Linear)
+       ========================================= */
+    .lab-stage {
+      background: var(--obsidian);
+      color: var(--ink-light);
+      padding: clamp(76px, 8.5vw, 118px) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lab-stage::before {
       content: "";
       position: absolute;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 720px;
-      height: 360px;
-      background: radial-gradient(ellipse, rgba(13, 74, 56, 0.36) 0%, transparent 70%);
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
       pointer-events: none;
     }
 
-    .process-band .section-note {
-      color: rgba(255, 255, 255, 0.68);
+    .lab-stage::after {
+      content: "";
+      position: absolute;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 420px;
+      background: radial-gradient(ellipse, rgba(14, 79, 60, 0.34), transparent 70%);
+      pointer-events: none;
     }
 
-    .process-grid {
+    .lab-inner {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
     }
 
-    .process-card {
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .lab-controls, .lab-output {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-dark);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+      border-radius: 26px;
+      padding: 32px;
+      backdrop-filter: blur(12px);
     }
 
-    .process-card:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(198, 159, 97, 0.45);
-      transform: translateY(-3px);
+    .lab-group {
+      margin-bottom: 26px;
     }
 
-    .process-step-num {
-      font-family: var(--serif);
-      font-size: 32px;
+    .lab-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .lab-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 13px;
+      display: block;
+    }
+
+    .choice-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(244, 242, 236, 0.82);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .choice-chip:hover {
+      border-color: rgba(210, 174, 114, 0.5);
+      color: #ffffff;
+    }
+
+    .choice-chip.active {
+      background: var(--emerald);
+      border-color: #259976;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(14, 79, 60, 0.35);
+    }
+
+    .lab-output {
+      background: linear-gradient(155deg, rgba(20, 29, 26, 0.95), rgba(14, 79, 60, 0.32));
+      border-color: rgba(210, 174, 114, 0.26);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .lo-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .lo-cycle {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(210, 174, 114, 0.16);
+      color: #f7e6c4;
+    }
+
+    .lo-title {
+      font-size: 24px;
       font-weight: 700;
-      color: #e9cfa0;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .lo-summary {
+      font-size: 14.5px;
+      color: rgba(244, 242, 236, 0.78);
+      margin-bottom: 18px;
+    }
+
+    .lo-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .lo-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lo-list li::before {
+      content: "✦";
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    .lo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .lo-effect {
+      font-size: 13px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .btn-copy-plan {
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #f5f3ee;
+      color: var(--obsidian);
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-copy-plan:hover {
+      background: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
+       6. METHODOLOGY & FAQ
+       ========================================= */
+    .process-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 84px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--emerald);
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--emerald);
       line-height: 1;
       margin-bottom: 18px;
     }
 
-    .process-card h3 {
-      font-size: 17px;
+    .step-card h3 {
+      font-size: 17.5px;
       font-weight: 700;
       margin-bottom: 8px;
-      color: #ffffff;
     }
 
-    .process-card p {
+    .step-card p {
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.68);
-      line-height: 1.65;
-    }
-
-    /* Editorial Case Rows */
-    .cases-list {
-      border-top: 1px solid var(--border-strong);
-    }
-
-    .case-row {
-      display: grid;
-      grid-template-columns: 110px 180px 1fr 190px;
-      gap: 24px;
-      padding: 30px 16px;
-      border-bottom: 1px solid var(--border);
-      align-items: center;
-      transition: background 0.2s ease, padding-left 0.2s ease;
-    }
-
-    .case-row:hover {
-      background: rgba(255, 255, 255, 0.72);
-      padding-left: 24px;
-    }
-
-    .case-index {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-      letter-spacing: 0.08em;
-    }
-
-    .case-type {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      display: inline-block;
-      padding: 5px 11px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .case-main h3 {
-      font-size: 18.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .case-main p {
-      font-size: 14px;
       color: var(--ink-secondary);
-      max-width: 54ch;
+      line-height: 1.68;
     }
 
-    .case-result {
-      text-align: right;
-    }
-
-    .case-result strong {
-      display: inline-block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      padding: 6px 13px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-    }
-
-    /* FAQ Accordion */
     .faq-grid {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      gap: 48px;
-      align-items: start;
-      border-top: 1px solid var(--border);
-      padding-top: 64px;
+      gap: 56px;
+      padding-top: 72px;
+      border-top: 1px solid var(--border-light);
     }
 
     .faq-list {
-      border-top: 1px solid var(--border-strong);
+      border-top: 1px solid var(--border-light-strong);
     }
 
     .faq-item {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .faq-q {
       width: 100%;
       background: none;
       border: none;
-      padding: 20px 4px;
+      padding: 22px 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--ink);
       cursor: pointer;
@@ -1272,57 +1323,58 @@
     }
 
     .faq-icon {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-light-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      font-weight: 400;
+      font-size: 17px;
       flex-shrink: 0;
-      transition: transform 0.22s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.25s var(--ease), background 0.2s ease, color 0.2s ease;
     }
 
     .faq-item.open .faq-icon {
       transform: rotate(45deg);
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--obsidian);
+      border-color: var(--obsidian);
       color: #ffffff;
     }
 
     .faq-a {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: max-height 0.35s var(--ease);
     }
 
     .faq-a p {
-      padding: 0 4px 20px;
+      padding: 0 4px 22px;
       font-size: 14.5px;
       color: var(--ink-secondary);
-      line-height: 1.75;
+      line-height: 1.76;
     }
 
-    /* Final CTA Banner */
-    .contact-section {
-      padding: 24px 0 44px;
+    /* =========================================
+       7. CONTACT BANNER & FOOTER
+       ========================================= */
+    .contact-wrap {
+      padding: 12px 0 48px;
     }
 
     .contact-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #111413 0%, #0d3a2d 100%);
+      border-radius: 32px;
+      background: linear-gradient(135deg, #0c0f0e 0%, #0d3d2e 65%, #124d3b 100%);
       color: #ffffff;
-      border-radius: 28px;
-      padding: clamp(36px, 5vw, 60px);
+      padding: clamp(40px, 5.5vw, 68px);
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
       align-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 28px 60px rgba(13, 58, 45, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 34px 72px rgba(12, 15, 14, 0.24);
     }
 
     .contact-banner::before {
@@ -1332,85 +1384,112 @@
       background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+      background-size: 44px 44px;
       pointer-events: none;
     }
 
-    .contact-copy, .contact-panel {
+    .contact-left, .contact-right {
       position: relative;
       z-index: 2;
     }
 
-    .contact-banner h2 {
-      font-size: clamp(26px, 3.4vw, 38px);
+    .contact-left h2 {
+      font-size: clamp(28px, 3.8vw, 44px);
       font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
     }
 
-    .contact-banner p {
-      color: rgba(255, 255, 255, 0.76);
+    .contact-left h2 span {
+      font-family: var(--serif);
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .contact-left p {
       font-size: 15px;
-      max-width: 48ch;
-      line-height: 1.7;
+      color: rgba(244, 242, 236, 0.76);
+      max-width: 46ch;
+      margin-bottom: 24px;
     }
 
-    .contact-panel {
+    .remark-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .remark-pill {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(244, 242, 236, 0.88);
+      font-size: 12.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .remark-pill:hover {
+      background: rgba(210, 174, 114, 0.22);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .contact-right {
       background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 28px;
       display: grid;
       gap: 14px;
     }
 
-    .cp-label {
+    .cr-label {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.12em;
-      color: #e9cfa0;
-      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
     }
 
-    .cp-id {
+    .cr-id {
       font-family: var(--mono);
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       color: #ffffff;
     }
 
-    .cp-note {
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.68);
-    }
-
-    .btn-copy {
+    .btn-copy-main {
       width: 100%;
-      padding: 13px 20px;
-      border-radius: 11px;
-      background: #ffffff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: #f5f3ee;
       color: var(--obsidian);
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       border: none;
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.18s ease;
       font-family: inherit;
+      transition: background 0.18s ease, transform 0.18s ease;
     }
 
-    .btn-copy:hover {
-      background: #f7e6c4;
+    .btn-copy-main:hover {
+      background: var(--gold);
       transform: translateY(-1px);
     }
 
-    /* Footer */
+    .cr-foot {
+      font-size: 12.5px;
+      color: rgba(244, 242, 236, 0.65);
+    }
+
     footer {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-light);
       padding: 28px 0 48px;
-      margin-top: 24px;
     }
 
     .footer-inner {
@@ -1423,17 +1502,9 @@
       color: var(--ink-muted);
     }
 
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
     .footer-links {
       display: flex;
-      gap: 20px;
+      gap: 22px;
     }
 
     .footer-links a {
@@ -1442,7 +1513,7 @@
     }
 
     .footer-links a:hover {
-      color: var(--accent);
+      color: var(--emerald);
     }
 
     /* Toast */
@@ -1450,19 +1521,19 @@
       position: fixed;
       bottom: 28px;
       left: 50%;
-      transform: translateX(-50%) translateY(18px);
+      transform: translateX(-50%) translateY(20px);
       background: var(--obsidian);
       color: #ffffff;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 11px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      border: 1px solid rgba(198, 159, 97, 0.45);
+      border: 1px solid rgba(210, 174, 114, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      box-shadow: 0 14px 32px rgba(17, 20, 19, 0.28);
-      z-index: 60;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+      z-index: 80;
     }
 
     .toast.show {
@@ -1471,511 +1542,494 @@
     }
 
     /* Responsive */
-    @media (max-width: 980px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-      .span-7, .span-5 {
-        grid-column: span 12;
-      }
-      .process-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .case-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 24px 0;
-      }
-      .case-row:hover {
-        padding-left: 0;
-        background: transparent;
-      }
-      .case-result {
-        text-align: left;
-      }
-      .faq-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
+    @media (max-width: 1024px) {
+      .hero-inner,
+      .manifesto-grid,
+      .case-card.featured,
+      .case-card.filtered-solo,
+      .sticky-layout,
+      .lab-grid,
+      .faq-grid,
       .contact-banner {
         grid-template-columns: 1fr;
+      }
+      .sticky-col {
+        position: static;
+      }
+      .case-card.half {
+        grid-column: span 12;
+      }
+      .hero-index-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .process-row {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 680px) {
-      .wrap, .nav-inner {
-        padding-left: 18px;
-        padding-right: 18px;
+      .wrap, .hero-inner, .hero-index-grid {
+        padding-left: 20px;
+        padding-right: 20px;
       }
       .nav-links a:not(.nav-cta) {
         display: none;
       }
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .stat-cell {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1px solid var(--border);
-        padding-top: 20px;
-      }
-      .stat-cell:first-child {
-        border-top: none;
-        padding-top: 0;
-      }
-      .process-grid {
+      .hero-index-grid,
+      .process-row {
         grid-template-columns: 1fr;
       }
-      .timeline-strip {
-        grid-template-columns: 1fr;
+      .hi-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+        padding: 14px 0;
       }
-      .bento-card {
+      .hi-item:last-child {
+        border-bottom: none;
+      }
+      .m-stat {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .svc-card, .case-body, .lab-controls, .lab-output {
         padding: 24px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-inner">
+  <!-- Floating Glass Nav -->
+  <div class="nav-wrap">
+    <nav class="nav-bar" id="navbar">
       <a href="#" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
-            <rect width="34" height="34" rx="9" fill="#111413"/>
-            <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3" stroke="#E9CFA0" stroke-width="1.8"/>
-            <rect x="14" y="14" width="11.5" height="11.5" rx="3" fill="#0D4A38" stroke="#FFFFFF" stroke-width="1.6"/>
-          </svg>
-        </span>
+        <svg width="32" height="32" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect width="34" height="34" rx="10" fill="#171D1B" stroke="rgba(255,255,255,0.14)"/>
+          <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3" stroke="#D2AE72" stroke-width="1.7"/>
+          <rect x="14" y="14" width="11.5" height="11.5" rx="3" fill="#0E4F3C" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>
         <span class="brand-text">
           <span class="brand-name">盈界 AI研习社</span>
           <span class="brand-sub">YINGJIE AI LAB</span>
         </span>
       </a>
-      <nav class="nav-links">
+      <div class="nav-links">
+        <a href="#work">实践画册</a>
         <a href="#services">轻交付体系</a>
-        <a href="#process">合作流程</a>
-        <a href="#cases">实践案例</a>
-        <a href="#faq">常见问题</a>
-        <a href="#contact" class="nav-cta">预约沟通</a>
-      </nav>
+        <a href="#lab">方案诊断</a>
+        <a href="#process">合作方式</a>
+        <a href="#contact" class="nav-cta">预约 Andy</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 1. CINEMATIC FULL-BLEED DARK HERO -->
+  <header class="hero-stage">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="signal-pill">
+          <span class="signal-dot"></span>
+          <span>SIGNAL · 开放预约中 · 微信 48 小时内响应</span>
+        </div>
+        <h1 class="hero-title">
+          让 AI 成为团队的<br />
+          <span class="serif-word">真实生产力</span>
+        </h1>
+        <p class="hero-lead">
+          <strong>盈界 AI研习社</strong>由 <strong>Andy</strong> 主理，专注中小企业 AI 实战落地内训与 1～3 天轻交付数字项目。不讲晦涩技术黑话，直接交付可运行的网页、自动化工作流与岗位 SOP 手册。
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-gold">
+            <span>预约沟通方案</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#lab" class="btn-ghost-dark">30 秒生成轻交付建议</a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <img src="./assets/hero-art.jpg" alt="盈界 AI研习社 建筑玻璃与黄铜雕塑视觉" />
+        <figcaption class="hero-caption">
+          <div class="founder-chip">
+            <div class="founder-badge">盈</div>
+            <div class="founder-info">
+              <strong>主理人 · Andy</strong>
+              <span>企业 AI 落地与轻交付顾问</span>
+            </div>
+          </div>
+          <div class="hero-coord">LIGHT DELIVERY<br />1–3 DAYS</div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Bottom Index Strip -->
+    <div class="hero-index">
+      <div class="hero-index-grid">
+        <a href="#services" class="hi-item">
+          <div class="hi-num">01 / TRAINING</div>
+          <div class="hi-name">企业 AI 实战内训</div>
+          <div class="hi-meta">2 小时现场带练 · 5～50 人</div>
+        </a>
+        <a href="#services" class="hi-item">
+          <div class="hi-num">02 / WEB</div>
+          <div class="hi-name">个人与品牌落地页</div>
+          <div class="hi-meta">1～2 个工作日 · 公网直达</div>
+        </a>
+        <a href="#services" class="hi-item">
+          <div class="hi-num">03 / WORKFLOW</div>
+          <div class="hi-name">办公自动化工作流</div>
+          <div class="hi-meta">2～3 个工作日 · 飞书 / 钉钉</div>
+        </a>
+        <a href="#services" class="hi-item">
+          <div class="hi-num">04 / SOP</div>
+          <div class="hi-name">岗位提示词库 &amp; SOP</div>
+          <div class="hi-meta">2 个工作日 · 复制粘贴即用</div>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <div class="hero-shell grid-bg">
-    <main class="wrap">
-      <section class="hero">
-        <div class="reveal visible">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>盈界 AI研习社 · 开放预约（48h 内响应）</span>
-          </div>
-          <div class="hero-eyebrow">Enterprise AI Training &amp; Light Delivery</div>
-          <h1>
-            让 AI 成为团队与个人的<br />
-            <span class="serif-accent">真正可用</span><span class="underline-gold">生产力</span>
-          </h1>
-          <p class="hero-lead">
-            <strong>盈界 AI研习社</strong>由 <strong>Andy</strong> 主理，聚焦中小企业 AI 实战落地内训与轻交付数字项目。不讲晦涩技术黑话，1～3 天直接交付可运行的网页、自动化工作流与岗位 SOP 手册。
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn-primary">
-              <span>加微信沟通方案</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#services" class="btn-outline">浏览轻交付体系</a>
-          </div>
-          <div class="hero-trust">
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>
-              零技术门槛沟通
-            </span>
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>
-              交付即附操作说明
-            </span>
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5L20 7"/></svg>
-              先对齐交付物再启动
-            </span>
-          </div>
-        </div>
-
-        <!-- Interactive Workbench -->
-        <aside class="workbench reveal visible" aria-label="盈界工作台演示">
-          <div class="wb-inner">
-            <div class="wb-top">
-              <div class="wb-founder">
-                <div class="wb-avatar">盈</div>
-                <div>
-                  <div class="wb-name">Andy · 盈界 AI研习社</div>
-                  <div class="wb-role">主理人 / 企业 AI 落地与轻交付顾问</div>
-                </div>
-              </div>
-              <span class="wb-badge">LIVE</span>
-            </div>
-
-            <div class="wb-tabs" role="tablist">
-              <button class="wb-tab active" data-tab="training" type="button">实战内训</button>
-              <button class="wb-tab" data-tab="workflow" type="button">自动化流</button>
-              <button class="wb-tab" data-tab="page" type="button">落地网页</button>
-            </div>
-
-            <div class="wb-panel active" id="tab-training">
-              <div class="wb-panel-title">
-                <span>WORKSHOP AGENDA</span>
-                <span>2 小时交付</span>
-              </div>
-              <div class="wb-step-list">
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>业务痛点诊断与场景筛选</span>
-                  <span class="wb-tag">20 min</span>
-                </div>
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>文案 / 表格 / 周报现场实战</span>
-                  <span class="wb-tag">70 min</span>
-                </div>
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>沉淀部门提示词库 &amp; 答疑</span>
-                  <span class="wb-tag">30 min</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="wb-panel" id="tab-workflow">
-              <div class="wb-panel-title">
-                <span>AUTOMATION PIPELINE</span>
-                <span>每日自动运行</span>
-              </div>
-              <div class="wb-step-list">
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>08:00 定时抓取行业动态</span>
-                  <span class="wb-tag">Auto</span>
-                </div>
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>AI 提炼 5 条高价值选题</span>
-                  <span class="wb-tag">Filter</span>
-                </div>
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>自动推送至飞书 / 钉钉群</span>
-                  <span class="wb-tag">Push</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="wb-panel" id="tab-page">
-              <div class="wb-panel-title">
-                <span>DELIVERY CHECKLIST</span>
-                <span>1～2 天上线</span>
-              </div>
-              <div class="wb-step-list">
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>视觉定调与响应式排版</span>
-                  <span class="wb-tag">PC + 手机</span>
-                </div>
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>公网访问网址部署上线</span>
-                  <span class="wb-tag">HTTPS</span>
-                </div>
-                <div class="wb-step">
-                  <span class="wb-step-left"><i class="wb-dot"></i>源码文件包 + 1 次微调</span>
-                  <span class="wb-tag">Ready</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="wb-foot">
-              <div class="wb-metric">
-                <strong>1～3 天</strong>
-                <span>标准轻交付周期</span>
-              </div>
-              <div class="wb-metric">
-                <strong>5～50 人</strong>
-                <span>内训适用团队</span>
-              </div>
-              <div class="wb-metric">
-                <strong>48h</strong>
-                <span>微信需求响应</span>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </section>
-    </main>
-  </div>
-
-  <!-- Kinetic Marquee -->
-  <div class="marquee-bar" aria-hidden="true">
-    <div class="marquee-track">
-      <div class="marquee-item">
-        <span>企业 AI 落地实战内训</span><span class="marquee-star">✦</span>
-        <span>个人主页与产品落地页定制</span><span class="marquee-star">✦</span>
-        <span>办公自动化与定时工作流</span><span class="marquee-star">✦</span>
-        <span>岗位专属提示词库 &amp; SOP</span><span class="marquee-star">✦</span>
-        <span>飞书 / 钉钉业务流对接</span><span class="marquee-star">✦</span>
-        <span>即开即用 · 附视频说明</span><span class="marquee-star">✦</span>
-      </div>
-      <div class="marquee-item">
-        <span>企业 AI 落地实战内训</span><span class="marquee-star">✦</span>
-        <span>个人主页与产品落地页定制</span><span class="marquee-star">✦</span>
-        <span>办公自动化与定时工作流</span><span class="marquee-star">✦</span>
-        <span>岗位专属提示词库 &amp; SOP</span><span class="marquee-star">✦</span>
-        <span>飞书 / 钉钉业务流对接</span><span class="marquee-star">✦</span>
-        <span>即开即用 · 附视频说明</span><span class="marquee-star">✦</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Key Metrics Band -->
-  <div class="stats-band">
+  <!-- 2. EDITORIAL MANIFESTO -->
+  <section class="manifesto">
     <div class="wrap">
-      <div class="stats-grid reveal">
-        <div class="stat-cell">
-          <div class="stat-num">1–3天</div>
-          <div class="stat-label">极速轻交付</div>
-          <div class="stat-desc">摒弃冗长外包排期，聚焦最先能产生回报的轻量场景快速落地。</div>
+      <div class="manifesto-grid reveal">
+        <div>
+          <div class="eyebrow">Philosophy · 研习社理念</div>
+          <p class="manifesto-quote">
+            大多数团队缺的不是又一个 AI 工具，而是把 AI 变成<em>日常工作习惯</em>的最后一公里。
+          </p>
         </div>
-        <div class="stat-cell">
-          <div class="stat-num">2小时</div>
-          <div class="stat-label">实战型团队工作坊</div>
-          <div class="stat-desc">带业务团队当场实操真实文案、表格与汇报任务，下课就能用。</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">即开即用附说明</div>
-          <div class="stat-desc">每项交付均配备清晰的图文手册或短视频操作说明，团队零负担上手。</div>
+        <div class="manifesto-stats">
+          <div class="m-stat">
+            <div class="m-stat-val">1–3天</div>
+            <div class="m-stat-text">
+              <strong>轻量闭环，极速落地</strong>
+              <p>不走动辄数周的重型外包，聚焦投入最小、见效最快的业务切入点先跑通。</p>
+            </div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-val">2小时</div>
+            <div class="m-stat-text">
+              <strong>实战带练，当场出活</strong>
+              <p>用团队自己的文案、表格与周报现场实操，培训结束就能直接带回岗位使用。</p>
+            </div>
+          </div>
+          <div class="m-stat">
+            <div class="m-stat-val">100%</div>
+            <div class="m-stat-text">
+              <strong>即开即用，附操作说明</strong>
+              <p>每个项目均附带图文 SOP 或 3 分钟保姆级演示视频，团队零技术门槛独立上手。</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Bento Grid Services -->
-  <section id="services" class="block">
+  <!-- 3. VISUAL CASE GALLERY -->
+  <section id="work" class="section-pad">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="eyebrow">Services · 轻交付体系</div>
-          <h2>我能为你做什么</h2>
+          <div class="eyebrow">Selected Work · 实践画册</div>
+          <h2>看得见的轻交付结果</h2>
         </div>
-        <p class="section-note">所有服务采用模块化轻交付机制，先对齐目标与验收标准，具体方案欢迎加微信详谈。</p>
+        <div class="filter-pills" role="tablist" aria-label="案例分类筛选">
+          <button class="filter-btn active" data-filter="all" type="button">全部案例</button>
+          <button class="filter-btn" data-filter="training" type="button">企业内训</button>
+          <button class="filter-btn" data-filter="web" type="button">轻交付网页</button>
+          <button class="filter-btn" data-filter="automation" type="button">自动化工作流</button>
+        </div>
       </div>
 
-      <div class="bento-grid">
-        <!-- 01 Featured -->
-        <article class="bento-card bento-featured span-7 reveal">
-          <div>
-            <div class="service-top">
-              <span class="service-num">01 · CORE</span>
-              <span class="service-cycle">周期：提前 3 天预约</span>
+      <div class="gallery-grid">
+        <!-- Featured Case 01 -->
+        <article class="case-card featured reveal" data-category="training">
+          <div class="case-media">
+            <img src="./assets/case-workshop.jpg" alt="中小团队 AI 办公提效实战工作坊" />
+            <span class="case-badge">CASE 01 · 企业内训</span>
+            <span class="case-outcome-pill">周报与日常文案耗时减半</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-meta-row">
+                <span>WORKSHOP · 2 HOURS</span>
+                <span>5～50 人业务团队</span>
+              </div>
+              <h3>中小团队 AI 办公提效实战工作坊</h3>
+              <p>针对运营与销售团队日常文案产出慢、客户跟进记录杂乱、周报耗时长的典型痛点，现场围绕真实业务素材带练，当场沉淀部门通用提示词模板。</p>
+            </div>
+            <div class="case-breakdown">
+              <div class="cb-row">
+                <span class="cb-tag">交付物</span>
+                <span>定制内训大纲 + 2h 实战带练 + 部门通用指令模板包</span>
+              </div>
+              <div class="cb-row">
+                <span class="cb-tag">反馈</span>
+                <span>非技术背景同事课后当天即可独立生成周报与客户跟进摘要</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 02 -->
+        <article class="case-card half reveal" data-category="web">
+          <div class="case-media">
+            <img src="./assets/case-web.jpg" alt="独立顾问与品牌高质感接单主页定制" />
+            <span class="case-badge">CASE 02 · 轻交付网页</span>
+            <span class="case-outcome-pill">当天交付并上线公网访问</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-meta-row">
+                <span>LANDING PAGE · 1–2 DAYS</span>
+                <span>PC + 手机自适应</span>
+              </div>
+              <h3>独立顾问与品牌高质感展示主页</h3>
+              <p>系统梳理核心服务定位、标准化交付清单与代表案例，打造媲美设计工作室水准的响应式网页并直接部署上线，便于微信与社交平台直接转化咨询。</p>
+            </div>
+            <div class="case-breakdown">
+              <div class="cb-row">
+                <span class="cb-tag">交付物</span>
+                <span>自适应官网 + 可直接分享网址 + 完整源码包与 1 次微调</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 03 -->
+        <article class="case-card half reveal" data-category="automation">
+          <div class="case-media">
+            <img src="./assets/case-automation.jpg" alt="内容团队每日热点资讯自动早报工作流" />
+            <span class="case-badge">CASE 03 · 自动化工作流</span>
+            <span class="case-outcome-pill">每日稳定节省约 1 小时</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <div class="case-meta-row">
+                <span>AUTOMATION · DAILY RUN</span>
+                <span>飞书 / 钉钉直连</span>
+              </div>
+              <h3>内容团队每日热点资讯自动早报</h3>
+              <p>搭建无人值守的定时信息汇总流程，每天早上自动抓取行业动态、去重筛选并提炼 5 条高价值选题摘要推送群聊，彻底取代人工刷资讯。</p>
+            </div>
+            <div class="case-breakdown">
+              <div class="cb-row">
+                <span class="cb-tag">交付物</span>
+                <span>定时自动流程 + 群消息对接配置 + 3 分钟操作视频说明</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STICKY SPLIT-SCREEN SERVICES -->
+  <section id="services" class="section-pad services-section">
+    <div class="wrap">
+      <div class="sticky-layout">
+        <div class="sticky-col reveal">
+          <div class="eyebrow">Services · 轻交付体系</div>
+          <h2>四项核心能力，<br />按需组合落地</h2>
+          <p class="lead">
+            每项服务都有清晰的交付物与周期预期，不卖模糊的“AI 焦虑”，先对齐业务场景，具体方案欢迎加微信详谈。
+          </p>
+
+          <!-- Interactive Prompt Sandbox -->
+          <div class="prompt-sandbox">
+            <div class="ps-label">
+              <span>SOP 提示词库 · 现场试看</span>
+              <span>LIVE SAMPLE</span>
+            </div>
+            <div class="role-tabs" role="tablist">
+              <button class="role-tab active" data-role="sales" type="button">销售岗</button>
+              <button class="role-tab" data-role="ops" type="button">运营岗</button>
+              <button class="role-tab" data-role="admin" type="button">行政岗</button>
+            </div>
+            <div class="ps-code" id="prompt-preview">你是 B2B 销售顾问。请根据以下客户聊天记录，提炼：① 核心需求与顾虑 ② 当前推进卡点 ③ 建议的 3 条跟进话术（语气自然、不催促）。</div>
+            <button class="ps-copy-btn" id="copy-prompt-btn" type="button">复制这条岗位示例指令</button>
+          </div>
+        </div>
+
+        <div class="service-stack">
+          <article class="svc-card svc-emerald reveal">
+            <div class="svc-top">
+              <span class="svc-num">01 · CORE</span>
+              <span class="svc-cycle">提前 3 天预约 · 2h 实战</span>
             </div>
             <h3>企业 AI 落地实战内训</h3>
-            <p class="service-desc">面向中小团队的实战型工作坊，不讲概念空话，直接围绕日常文案、表格整理、客户跟进与周报汇报痛点现场带练。</p>
-            <div class="timeline-strip">
-              <div class="tl-node">
-                <span>STEP 01</span>
-                <strong>课前痛点诊断</strong>
-              </div>
-              <div class="tl-node">
-                <span>STEP 02</span>
-                <strong>2h 现场实战演练</strong>
-              </div>
-              <div class="tl-node">
-                <span>STEP 03</span>
-                <strong>工具包与 1v1 答疑</strong>
-              </div>
+            <p class="svc-desc">面向业务、运营与管理团队的轻量工作坊，带员工现场用 AI 解决日常文案、表格整理、客户跟进与周报汇报痛点，让团队真正用起来。</p>
+            <div class="deliv-grid">
+              <span class="deliv-pill">企业专属定制培训大纲</span>
+              <span class="deliv-pill">2 小时线上或线下实战带练</span>
+              <span class="deliv-pill">课后工具清单 + 1v1 答疑</span>
             </div>
-            <div class="pill-group">
-              <span class="chip">定制培训大纲</span>
-              <span class="chip">部门真实案例演示</span>
-              <span class="chip">课后提效清单</span>
+            <div class="svc-foot">
+              <span>适合 5～50 人中小企业与业务部门</span>
+              <a href="#contact" class="svc-link" data-prefill="企业AI内训">加微信详谈 →</a>
             </div>
-          </div>
-          <div class="service-foot">
-            <span>适合 5～50 人业务与运营团队</span>
-            <a href="#contact">加微信详谈 →</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 02 Landing Page -->
-        <article class="bento-card span-5 reveal">
-          <div>
-            <div class="service-top">
-              <span class="service-num">02</span>
-              <span class="service-cycle">周期：1～2 个工作日</span>
+          <article class="svc-card reveal">
+            <div class="svc-top">
+              <span class="svc-num">02 · WEB</span>
+              <span class="svc-cycle">周期：1～2 个工作日</span>
             </div>
-            <h3>个人主页 / 活动落地页定制</h3>
-            <p class="service-desc">为顾问、讲师、博主与小微品牌打造高质感展示与引流页面，手机电脑自动适配。</p>
-            <div class="mini-browser" aria-hidden="true">
-              <div class="mb-dots"><i></i><i></i><i></i></div>
-              <div class="mb-layout">
-                <div class="mb-hero">
-                  <div class="mb-line"></div>
-                  <div class="mb-line short"></div>
-                </div>
-                <div class="mb-side">
-                  <div></div>
-                  <div></div>
-                  <div></div>
-                </div>
-              </div>
+            <h3>个人主页 / 产品活动落地页定制</h3>
+            <p class="svc-desc">适合独立顾问、讲师、博主与小微品牌，告别千篇一律的模板感，打造具备设计工作室质感的高转化展示与引流页面。</p>
+            <div class="deliv-grid">
+              <span class="deliv-pill">手机与电脑自适应官网</span>
+              <span class="deliv-pill">可直接分享的公网网址</span>
+              <span class="deliv-pill">完整源码包 + 1 次免费微调</span>
             </div>
-            <div class="pill-group" style="margin-bottom: 18px;">
-              <span class="chip-light">自适应高颜值网页</span>
-              <span class="chip-light">公网可访问网址</span>
-              <span class="chip-light">源码 + 1 次微调</span>
+            <div class="svc-foot">
+              <span>适合个人 IP 接单、活动报名与品牌展示</span>
+              <a href="#contact" class="svc-link" data-prefill="主页或落地页定制">加微信详谈 →</a>
             </div>
-          </div>
-          <div class="service-foot">
-            <span>适合个人接单与品牌引流</span>
-            <a href="#contact">加微信详谈 →</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 03 Automation Workflow -->
-        <article class="bento-card bento-warm span-5 reveal">
-          <div>
-            <div class="service-top">
-              <span class="service-num">03</span>
-              <span class="service-cycle">周期：2～3 个工作日</span>
+          <article class="svc-card reveal">
+            <div class="svc-top">
+              <span class="svc-num">03 · AUTOMATION</span>
+              <span class="svc-cycle">周期：2～3 个工作日</span>
             </div>
-            <h3>办公自动化与定时工作流</h3>
-            <p class="service-desc">把每天重复耗时的整理、汇总与资讯搜集交给系统自动运行，为团队显著减负。</p>
-            <div class="flow-diagram" aria-hidden="true">
-              <div class="flow-node">数据源<small>网页 / 文档</small></div>
-              <span class="flow-arrow">→</span>
-              <div class="flow-node active">AI 提炼<small>摘要 / 分类</small></div>
-              <span class="flow-arrow">→</span>
-              <div class="flow-node">推送归档<small>飞书 / 钉钉</small></div>
+            <h3>办公自动化与定时工作流搭建</h3>
+            <p class="svc-desc">把每天重复耗时的行业资讯搜集、数据汇总与文件归档交给自动化流程定时执行，为团队把时间还给真正高价值的判断与沟通。</p>
+            <div class="deliv-grid">
+              <span class="deliv-pill">可稳定运行的定时工作流</span>
+              <span class="deliv-pill">飞书 / 钉钉或本地文件对接</span>
+              <span class="deliv-pill">3 分钟保姆级视频操作说明</span>
             </div>
-            <div class="pill-group" style="margin-bottom: 18px;">
-              <span class="chip-light">可运行定时流程</span>
-              <span class="chip-light">飞书 / 钉钉对接</span>
-              <span class="chip-light">3 分钟视频说明</span>
+            <div class="svc-foot">
+              <span>适合电商、行政、新媒体与内容团队</span>
+              <a href="#contact" class="svc-link" data-prefill="办公自动化工作流">加微信详谈 →</a>
             </div>
-          </div>
-          <div class="service-foot">
-            <span>适合电商、行政与内容团队</span>
-            <a href="#contact">加微信详谈 →</a>
-          </div>
-        </article>
+          </article>
 
-        <!-- 04 Prompt Library & SOP -->
-        <article class="bento-card span-7 reveal">
-          <div>
-            <div class="service-top">
-              <span class="service-num">04</span>
-              <span class="service-cycle">周期：2 个工作日</span>
+          <article class="svc-card reveal">
+            <div class="svc-top">
+              <span class="svc-num">04 · PLAYBOOK</span>
+              <span class="svc-cycle">周期：2 个工作日</span>
             </div>
             <h3>岗位专属 AI 提示词库 &amp; SOP 手册</h3>
-            <p class="service-desc">围绕实际业务流程，沉淀一套团队成员「复制粘贴就能用」的标准化提问模板与操作规范。</p>
-            <div class="prompt-box">
-              <div class="prompt-head">
-                <div class="role-tabs" role="tablist">
-                  <button class="role-tab active" data-role="sales" type="button">销售</button>
-                  <button class="role-tab" data-role="ops" type="button">运营</button>
-                  <button class="role-tab" data-role="admin" type="button">行政</button>
-                </div>
-                <button class="copy-mini" id="copy-prompt-btn" type="button">复制示例</button>
-              </div>
-              <div class="prompt-code" id="prompt-preview">你是 B2B 销售顾问。请根据以下客户聊天记录，提炼：① 核心需求与顾虑 ② 当前推进卡点 ③ 建议的 3 条跟进话术（语气自然、不催促）。</div>
+            <p class="svc-desc">围绕企业真实业务流，将优秀员工的经验提炼成团队成员「复制粘贴就能出稳定质量」的标准化提问模板与操作手册。</p>
+            <div class="deliv-grid">
+              <span class="deliv-pill">按销售 / 运营 / 行政定制指令库</span>
+              <span class="deliv-pill">图文版《团队 AI 使用 SOP 手册》</span>
+              <span class="deliv-pill">高频业务场景避坑示例</span>
+            </div>
+            <div class="svc-foot">
+              <span>适合沉淀组织内部可复用的提效标准</span>
+              <a href="#contact" class="svc-link" data-prefill="岗位提示词库与SOP">加微信详谈 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE DIAGNOSTIC LAB -->
+  <section id="lab" class="lab-stage">
+    <div class="wrap lab-inner">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow eyebrow-dark">Interactive Blueprint · 30 秒方案诊断</div>
+          <h2 style="color: #ffffff;">不确定从哪一步开始？<br />点两下匹配轻交付方案</h2>
+        </div>
+        <p style="font-size: 14.5px; color: var(--ink-light-muted); max-width: 38ch;">
+          选择你当前的身份与最想解决的痛点，实时生成一份可直接发给 Andy 沟通的轻交付清单。
+        </p>
+      </div>
+
+      <div class="lab-grid reveal">
+        <div class="lab-controls">
+          <div class="lab-group">
+            <span class="lab-label">STEP 01 · 你的身份或团队规模</span>
+            <div class="choice-wrap" id="team-choices">
+              <button class="choice-chip active" data-team="solo" type="button">独立顾问 / 个人创业</button>
+              <button class="choice-chip" data-team="small" type="button">5～20 人业务团队</button>
+              <button class="choice-chip" data-team="mid" type="button">20～50 人中小企业</button>
             </div>
           </div>
-          <div class="service-foot">
-            <span>附图文版《团队 AI 使用 SOP 手册》与避坑指南</span>
-            <a href="#contact">加微信详谈 →</a>
+
+          <div class="lab-group">
+            <span class="lab-label">STEP 02 · 当前最想先解决的痛点</span>
+            <div class="choice-wrap" id="pain-choices">
+              <button class="choice-chip active" data-pain="training" type="button">团队不会用 AI 提效</button>
+              <button class="choice-chip" data-pain="web" type="button">缺高质感展示与接单主页</button>
+              <button class="choice-chip" data-pain="auto" type="button">每天重复整理资讯 / 报表</button>
+              <button class="choice-chip" data-pain="sop" type="button">员工提问质量参差不齐</button>
+            </div>
           </div>
-        </article>
+        </div>
+
+        <div class="lab-output">
+          <div>
+            <div class="lo-head">
+              <span class="lo-tag">RECOMMENDED BLUEPRINT</span>
+              <span class="lo-cycle" id="plan-cycle">周期：提前 3 天预约 · 2h</span>
+            </div>
+            <h3 class="lo-title" id="plan-title">企业 AI 落地实战内训（轻量工作坊）</h3>
+            <p class="lo-summary" id="plan-summary">针对你的当前阶段，建议先用一场 2 小时真实业务演练统一认知并现场出成果，再逐步沉淀工具规范。</p>
+            <ul class="lo-list" id="plan-deliverables">
+              <li>企业专属业务痛点诊断与定制大纲</li>
+              <li>2 小时文案 / 表格 / 周报现场实战带练</li>
+              <li>课后常用工具清单与 1 对 1 答疑支持</li>
+            </ul>
+          </div>
+          <div class="lo-foot">
+            <span class="lo-effect" id="plan-effect">预期效果：团队当天上手，周报与文案耗时减半</span>
+            <button class="btn-copy-plan" id="copy-plan-btn" type="button">复制方案与微信号</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Dark Process Band -->
-  <section id="process" class="process-band grid-bg-dark">
+  <!-- 6. METHODOLOGY & FAQ -->
+  <section id="process" class="section-pad">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="eyebrow eyebrow-light">Process · 合作方式</div>
+          <div class="eyebrow">Process · 合作方式</div>
           <h2>四步完成一次轻交付</h2>
         </div>
-        <p class="section-note">全程透明、沟通轻量，不折腾复杂立项流程，快速把想法变成可使用的结果。</p>
+        <p style="font-size: 14.5px; color: var(--ink-secondary); max-width: 38ch;">
+          没有冗长的立项文档和层层转包，全程由主理人 Andy 直接对接推进。
+        </p>
       </div>
 
-      <div class="process-grid">
-        <div class="process-card reveal">
-          <div class="process-step-num">01</div>
+      <div class="process-row reveal">
+        <div class="step-card">
+          <div class="step-num">01</div>
           <h3>微信沟通痛点</h3>
-          <p>花 10 分钟聊清楚你的行业、团队现状或展示需求，判断最适合的轻交付切入点。</p>
+          <p>花 10 分钟聊清楚你的业务场景、团队现状或展示目标，找到投入产出比最高的切入点。</p>
         </div>
-        <div class="process-card reveal">
-          <div class="process-step-num">02</div>
-          <h3>确认交付物清单</h3>
-          <p>给出清晰的执行方案、周期与验收内容，双方确认无误后再正式启动。</p>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>对齐交付清单</h3>
+          <p>明确输出什么成果、几天完成、如何验收，双方确认一致后再正式启动，过程全透明。</p>
         </div>
-        <div class="process-card reveal">
-          <div class="process-step-num">03</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
           <h3>1～3 天敏捷落地</h3>
-          <p>快速制作原型、配置流程或准备内训演练案例，过程中同步预览确认。</p>
+          <p>快速制作页面、调试自动化工作流或定制内训演练案例，关键节点同步预览微调。</p>
         </div>
-        <div class="process-card reveal">
-          <div class="process-step-num">04</div>
-          <h3>交付上手与答疑</h3>
-          <p>移交成品与操作视频 / 图文手册，确保本人或团队成员都能独立稳定使用。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cases -->
-  <section id="cases" class="block">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <div class="eyebrow">Selected Work · 实践案例</div>
-          <h2>精选交付案例</h2>
-        </div>
-        <p class="section-note">从企业团队内训到个人轻量化落地，聚焦可衡量的效率与转化提升。</p>
-      </div>
-
-      <div class="cases-list reveal">
-        <div class="case-row">
-          <div class="case-index">CASE 01</div>
-          <div class="case-type">企业内训 · 2 小时</div>
-          <div class="case-main">
-            <h3>中小团队 AI 办公提效实战工作坊</h3>
-            <p>针对运营与销售团队日常文案、客户跟进记录整理耗时问题，现场完成演示与演练，并沉淀部门通用提示词模板。</p>
-          </div>
-          <div class="case-result"><strong>周报与文案耗时减半</strong></div>
-        </div>
-
-        <div class="case-row">
-          <div class="case-index">CASE 02</div>
-          <div class="case-type">轻交付网页 · 24h</div>
-          <div class="case-main">
-            <h3>独立顾问个人接单主页定制</h3>
-            <p>梳理顾问核心服务、交付物清单与典型案例，快速搭建高质感响应式页面并部署上线，方便在微信直接转化咨询。</p>
-          </div>
-          <div class="case-result"><strong>当天交付并上线访问</strong></div>
-        </div>
-
-        <div class="case-row">
-          <div class="case-index">CASE 03</div>
-          <div class="case-type">自动化 · 每日运行</div>
-          <div class="case-main">
-            <h3>内容团队每日热点资讯自动早报</h3>
-            <p>配置定时信息汇总流程，每天早上自动抓取行业动态并提炼 5 条核心摘要推送群聊，取代人工刷资讯找选题。</p>
-          </div>
-          <div class="case-result"><strong>每日节省约 1 小时</strong></div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>交付演示与答疑</h3>
+          <p>移交可用成品及保姆级图文 / 视频说明，确保你或团队成员都能独立稳定运行。</p>
         </div>
       </div>
 
-      <!-- FAQ -->
       <div id="faq" class="faq-grid reveal">
         <div>
           <div class="eyebrow">FAQ · 常见问题</div>
-          <h2 style="font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; margin-bottom: 12px;">合作前你可能关心</h2>
-          <p class="section-note">如果你不确定自己的需求适不适合 AI 轻交付，直接加微信发一句话，我来帮你评估。</p>
+          <h2 style="font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.025em; margin-bottom: 14px; line-height: 1.2;">合作前你可能会问</h2>
+          <p style="font-size: 14.5px; color: var(--ink-secondary); max-width: 36ch;">
+            如果不确定自己的场景适不适合 AI 轻交付，直接加微信发一句现状描述，我免费帮你做初步判断。
+          </p>
         </div>
 
         <div class="faq-list">
@@ -1984,18 +2038,18 @@
               <span>我们团队没有技术背景，能听懂、能用起来吗？</span>
               <span class="faq-icon">+</span>
             </button>
-            <div class="faq-a" style="max-height: 160px;">
-              <p>完全可以。盈界 AI研习社的核心理念就是「不讲代码黑话」，所有内训与交付都围绕业务人员熟悉的场景（文案、表格、汇报、微信与飞书）展开，交付后配套保姆级操作说明。</p>
+            <div class="faq-a" style="max-height: 180px;">
+              <p>完全没问题。盈界 AI研习社坚持「不讲代码黑话」，所有内训与轻交付都围绕日常办公场景（文案、表格、汇报、微信与飞书）展开，交付后配套清晰的操作视频或图文手册。</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" type="button">
-              <span>什么是「轻交付」？和传统外包有什么区别？</span>
+              <span>轻交付和传统开发外包有什么本质区别？</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              <p>传统外包动辄数周排期且沟通成本高；轻交付聚焦「1～3 天就能落地见效」的小闭环项目——例如一页高转化主页、一套岗位提示词 SOP 或一条每日自动运行的工作流，投入小、见效快。</p>
+              <p>传统外包周期长、沟通重、试错成本高；轻交付聚焦「1～3 天就能上线见效」的最小可用闭环——一页高质感转化主页、一套岗位 SOP 指令库或一条每日自动运行的工作流，轻投入、快回报。</p>
             </div>
           </div>
 
@@ -2005,17 +2059,17 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              <p>两者都支持。线上通过腾讯会议 / 飞书会议实时带练并留存回放，线下可根据城市与时间安排提前预约沟通。</p>
+              <p>线上与线下都支持。线上通过飞书会议 / 腾讯会议实时演练并留存回放，线下可根据城市与档期提前 3 天预约。</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" type="button">
-              <span>怎么开始合作或了解具体方案？</span>
+              <span>如何开始沟通和了解具体方案？</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-a">
-              <p>复制下方微信号添加 Andy，备注你的场景（例如：企业内训 / 主页定制 / 办公自动化），我会在 48 小时内回复并给出初步建议。</p>
+              <p>复制下方微信号（15818598561）添加主理人 Andy，简单备注你的场景（例如：企业内训 / 主页定制 / 办公自动化），我会在 48 小时内回复。</p>
             </div>
           </div>
         </div>
@@ -2023,20 +2077,26 @@
     </div>
   </section>
 
-  <!-- Final CTA Banner -->
-  <section id="contact" class="contact-section">
+  <!-- 7. CONTACT BANNER -->
+  <section id="contact" class="contact-wrap">
     <div class="wrap">
       <div class="contact-banner reveal">
-        <div class="contact-copy">
-          <div class="eyebrow eyebrow-light">Start a Conversation</div>
-          <h2>有具体需求想落地？<br />来盈界聊聊</h2>
-          <p>添加微信时简单备注来意（例如：企业内训 / 主页定制 / 办公自动化 / 提示词库），我会结合你的实际场景给出轻交付建议。</p>
+        <div class="contact-left">
+          <div class="eyebrow eyebrow-dark">Start a Conversation</div>
+          <h2>有具体场景想落地？<br />来<span>盈界</span>直接聊聊</h2>
+          <p>点击下方任意标签，可直接复制「微信号 + 对应备注语」，添加主理人 Andy 高效开启沟通。</p>
+          <div class="remark-pills">
+            <button class="remark-pill" data-remark="企业AI内训" type="button">复制备注：企业AI内训</button>
+            <button class="remark-pill" data-remark="主页与落地页定制" type="button">复制备注：主页与落地页定制</button>
+            <button class="remark-pill" data-remark="办公自动化工作流" type="button">复制备注：办公自动化工作流</button>
+            <button class="remark-pill" data-remark="岗位提示词库与SOP" type="button">复制备注：岗位提示词库与SOP</button>
+          </div>
         </div>
-        <div class="contact-panel">
-          <div class="cp-label">WeChat · 主理人 Andy</div>
-          <div class="cp-id" id="wechat-id">15818598561</div>
-          <button class="btn-copy" type="button" onclick="copyWechat()">一键复制微信号</button>
-          <div class="cp-note">盈界 AI研习社 · 48 小时内响应需求</div>
+        <div class="contact-right">
+          <div class="cr-label">WECHAT · 盈界主理人 ANDY</div>
+          <div class="cr-id" id="wechat-id">15818598561</div>
+          <button class="btn-copy-main" type="button" onclick="copyWechat()">一键复制微信号</button>
+          <div class="cr-foot">盈界 AI研习社 · 48 小时内响应需求</div>
         </div>
       </div>
     </div>
@@ -2045,15 +2105,15 @@
   <footer>
     <div class="wrap">
       <div class="footer-inner">
-        <div class="footer-brand">
-          <span>© 2026 盈界 AI研习社</span>
-          <span style="color: var(--ink-muted); font-weight: 400;">· 主理人 Andy</span>
+        <div>
+          <strong style="color: var(--ink);">© 2026 盈界 AI研习社</strong>
+          <span style="margin-left: 8px;">主理人 Andy · 企业 AI 落地与轻交付工作室</span>
         </div>
         <div class="footer-links">
+          <a href="#work">实践画册</a>
           <a href="#services">轻交付体系</a>
-          <a href="#process">合作流程</a>
-          <a href="#cases">实践案例</a>
-          <a href="#contact">联系预约</a>
+          <a href="#lab">方案诊断</a>
+          <a href="#contact">预约沟通</a>
         </div>
       </div>
     </div>
@@ -2062,42 +2122,45 @@
   <div id="toast" class="toast">已复制</div>
 
   <script>
-    // Toast helper
+    const WECHAT_ID = '15818598561';
+
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    // Copy WeChat
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => showToast(toastMsg));
+      } else {
+        showToast(toastMsg);
+      }
+    }
+
     function copyWechat() {
-      const id = document.getElementById('wechat-id').textContent.trim();
-      navigator.clipboard.writeText(id).then(() => {
-        showToast('微信号 ' + id + ' 已复制');
-      }).catch(() => {
-        showToast('微信号：' + id);
-      });
+      copyText(WECHAT_ID, '微信号 ' + WECHAT_ID + ' 已复制');
     }
 
-    // Hero Workbench Tabs
-    document.querySelectorAll('.wb-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.wb-tab').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.wb-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + target).classList.add('active');
-      });
-    });
+    // Navbar scroll styling
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
 
-    // Cursor spotlight glow on Bento cards
-    document.querySelectorAll('.bento-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    // Case Gallery Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.case-card').forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+          card.classList.toggle('filtered-solo', filter !== 'all' && match);
+        });
       });
     });
 
@@ -2116,8 +2179,104 @@
       });
     });
     document.getElementById('copy-prompt-btn').addEventListener('click', () => {
-      navigator.clipboard.writeText(promptPreview.textContent).then(() => {
-        showToast('提示词示例已复制');
+      copyText(promptPreview.textContent, '岗位提示词示例已复制');
+    });
+
+    // Interactive Diagnostic Lab
+    let selectedTeam = 'solo';
+    let selectedPain = 'training';
+
+    const teamLabels = {
+      solo: '独立顾问 / 个人创业',
+      small: '5～20 人业务团队',
+      mid: '20～50 人中小企业'
+    };
+
+    const planCatalog = {
+      training: {
+        cycle: '周期：提前 3 天预约 · 2h',
+        title: '企业 AI 落地实战内训（轻量工作坊）',
+        summary: '用一场 2 小时真实业务演练打破 AI 使用门槛，现场解决文案、表格与周报痛点并沉淀部门模板。',
+        items: [
+          '课前业务痛点诊断与定制大纲',
+          '2 小时线上 / 线下真实素材现场带练',
+          '课后工具清单 + 1 对 1 答疑支持'
+        ],
+        effect: '预期效果：团队当天上手，日常周报与文案耗时减半'
+      },
+      web: {
+        cycle: '周期：1～2 个工作日',
+        title: '个人主页 / 品牌活动落地页定制',
+        summary: '梳理你的核心服务与代表案例，打造具备设计工作室质感的高转化展示主页，微信端与电脑端均极佳呈现。',
+        items: [
+          '手机与电脑自适应高质感官网设计',
+          '可直接分享的公网访问网址部署',
+          '完整源码文件包 + 1 次免费微调'
+        ],
+        effect: '预期效果：1～2 天上线发圈，明显提升私域专业信任度'
+      },
+      auto: {
+        cycle: '周期：2～3 个工作日',
+        title: '办公自动化与定时工作流搭建',
+        summary: '把每天重复耗时的行业资讯搜集、资料整理与汇总汇报自动化，接入常用飞书 / 钉钉群定时推送。',
+        items: [
+          '稳定可运行的定时任务或批处理流程',
+          '飞书 / 钉钉或本地文件对接配置',
+          '3 分钟保姆级视频操作说明'
+        ],
+        effect: '预期效果：每日自动运行，平均每天节省约 1 小时人工'
+      },
+      sop: {
+        cycle: '周期：2 个工作日',
+        title: '岗位专属 AI 提示词库 & SOP 手册',
+        summary: '将业务骨干的思考方式沉淀为团队「复制粘贴就能稳定出活」的标准化提示词库与图文操作手册。',
+        items: [
+          '按销售 / 运营 / 行政定制的标准化指令库',
+          '图文版《团队 AI 使用 SOP 手册》',
+          '高频业务场景避坑指南与实操示例'
+        ],
+        effect: '预期效果：统一团队输出下限，新人 10 分钟快速复用'
+      }
+    };
+
+    function updateBlueprint() {
+      const plan = planCatalog[selectedPain];
+      document.getElementById('plan-cycle').textContent = plan.cycle;
+      document.getElementById('plan-title').textContent = plan.title;
+      document.getElementById('plan-summary').textContent = '面向「' + teamLabels[selectedTeam] + '」：' + plan.summary;
+      document.getElementById('plan-deliverables').innerHTML = plan.items.map(i => '<li>' + i + '</li>').join('');
+      document.getElementById('plan-effect').textContent = plan.effect;
+    }
+
+    document.querySelectorAll('#team-choices .choice-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#team-choices .choice-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTeam = btn.dataset.team;
+        updateBlueprint();
+      });
+    });
+
+    document.querySelectorAll('#pain-choices .choice-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pain-choices .choice-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedPain = btn.dataset.pain;
+        updateBlueprint();
+      });
+    });
+
+    document.getElementById('copy-plan-btn').addEventListener('click', () => {
+      const plan = planCatalog[selectedPain];
+      const msg = '微信号：' + WECHAT_ID + ' | 备注：你好Andy，我是' + teamLabels[selectedTeam] + '，想咨询【' + plan.title + '】';
+      copyText(msg, '已复制微信号 ' + WECHAT_ID + ' 与定制沟通备注');
+    });
+
+    // Remark pills & service prefill
+    document.querySelectorAll('.remark-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const remark = btn.dataset.remark;
+        copyText(WECHAT_ID + '（备注：' + remark + '）', '已复制微信号与备注：' + remark);
       });
     });
 
@@ -2146,8 +2305,11 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Init blueprint copy
+    updateBlueprint();
   </script>
 </body>
 </html>
